@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+/* Load fonts, keyframes, and animation plugin from the JS config. */
+@config "../../tailwind.config.ts";
+
+/*
+ * ============================================================================
+ * Super Schools — user-side design tokens
+ * ============================================================================
+ * Extracted from the 7 parent-facing HTML reference pages. Two layers:
+ *   1. Brand palette   — raw SuperSchools hues (blue / teal / red / amber + ink ramp)
+ *   2. Semantic tokens — shadcn/ui contract (primary, secondary, destructive,
+ *      accent, popover, card, input, muted, success, warning …) mapped on top,
+ *      so every Radix/shadcn primitive renders in-brand automatically.
+ * All values are Tailwind v4 `--color-*` theme vars → auto bg-/text-/border-/ring- utilities.
+ * ============================================================================
+ */
+@theme {
+  /* ---- Brand palette ------------------------------------------------------ */
+  --color-blue: #284CA5;
+  --color-blue-50: #EEF2FB;
+  --color-blue-100: #D6DEF2;
+  --color-blue-500: #284CA5;
+  --color-blue-700: #1E3E8D;
+
+  --color-teal: #0F7D6E;
+  --color-green: #359694;
+  --color-teal-50: #D2EAE5;
+
+  --color-amber: #F59E0B;
+  --color-amber-50: #FBE9D2;
+
+  --color-red: #D54545;
+  --color-red-50: #F8DDD9;
+
+  /* Ink / slate text ramp */
+  --color-ink: #0F172A;
+  --color-ink-2: #475569;
+  --color-ink-3: #64748B;
+  --color-ink-4: #94A3B8;
+
+  /* Neutrals & surfaces */
+  --color-line: #E5E7EB;
+  --color-line-2: #F0F0F0;
+  --color-surface-2: #F4F6F8;
+  --color-background-grey: #F5F5F5;
+  --color-ghost-white: #F9F9F9;
+
+  /* Support hues */
+  --color-whatsapp: #25D366;
+  --color-whatsapp-dark: #128C7E;
+  --color-rating: #F5A623;
+  --color-rating-base: #E2E5EA;
+
+  /* Ranking tiers (homepage) */
+  --color-tier-s: #7C3AED;
+  --color-tier-a: #359694;
+  --color-tier-b: #284CA5;
+  --color-tier-c: #7A7A7A;
+
+  /* ---- Semantic tokens (shadcn/ui contract) ------------------------------- */
+  --color-background: #FFFFFF;
+  --color-foreground: #0F172A;
+  --color-card: #FFFFFF;
+  --color-card-foreground: #0F172A;
+  --color-popover: #FFFFFF;
+  --color-popover-foreground: #0F172A;
+  --color-primary: #284CA5;
+  --color-primary-foreground: #FFFFFF;
+  --color-secondary: #F1F5F9;
+  --color-secondary-foreground: #1E293B;
+  --color-muted: #F4F6F8;
+  --color-muted-foreground: #64748B;
+  --color-accent: #EEF2FB;
+  --color-accent-foreground: #1F3C84;
+  --color-destructive: #D54545;
+  --color-destructive-foreground: #FFFFFF;
+  --color-success: #0F7D6E;
+  --color-success-foreground: #FFFFFF;
+  --color-warning: #F59E0B;
+  --color-warning-foreground: #FFFFFF;
+  --color-border: #E5E7EB;
+  --color-input: #E5E7EB;
+  --color-ring: #284CA5;
+
+  /* ---- Radii -------------------------------------------------------------- */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* ---- Elevation ---------------------------------------------------------- */
+  --shadow-ds-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-ds-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+  --shadow-ds: 0 6px 20px -6px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-ds-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+  --shadow-cta: 0 4px 12px -4px rgba(40, 76, 165, 0.4);
+}
+
+@layer base {
+  html {
+    font-family: "Inter", sans-serif;
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+}
+
+/* Universal focus ring used across the product. */
+.ring-focus {
+  box-shadow: 0 0 0 3px rgba(40, 76, 165, 0.22);
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
